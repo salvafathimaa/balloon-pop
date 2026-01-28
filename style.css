@@ -1,0 +1,216 @@
+:root {
+    --primary-color: #FF4081;
+    --secondary-color: #00E5FF;
+    --accent-color: #FFD740;
+    --bg-gradient: linear-gradient(135deg, #1A237E, #0D47A1, #01579B);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --font-main: 'Fredoka', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; /* Prevent text selection during gameplay */
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-gradient);
+    height: 100vh;
+    overflow: hidden; /* No scrolling */
+    color: white;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* --- UI Layer --- */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to balloons mostly, re-enabled for buttons */
+    z-index: 10;
+}
+
+#hud {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.stat-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 10px 20px;
+    border-radius: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.label {
+    text-transform: uppercase;
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+.value {
+    color: var(--accent-color);
+}
+
+/* --- Overlays (Start / Game Over) --- */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s ease;
+    pointer-events: auto; /* Re-enable clicks for menus */
+    z-index: 100;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px 60px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: floatCard 3s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+.highlight {
+    color: var(--primary-color);
+    font-style: italic;
+}
+
+h2 {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), #F50057);
+    border: none;
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(245, 0, 87, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(245, 0, 87, 0.6);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+/* --- Balloon Styles --- */
+.balloon {
+    position: absolute;
+    bottom: -150px; /* Start below screen */
+    width: 60px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0) 20%), var(--balloon-color);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    cursor: grab;
+    /* Box shadow for depth */
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+    /* Float animation defined in JS or keyframes below */
+    animation: floatUp linear forwards;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    width: 2px;
+    height: 40px;
+    background: rgba(255,255,255,0.6);
+}
+
+/* Knot */
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    width: 10px;
+    height: 6px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(10deg); opacity: 1; }
+}
+
+/* Popping Particle Effect */
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--p-color);
+    pointer-events: none;
+    animation: popParticles 0.6s ease-out forwards;
+}
+
+@keyframes popParticles {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}

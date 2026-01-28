@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balloon Popper</title>
+    <meta name="description" content="A fun and colorful balloon popping game!">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- Dynamic Balloons will be appended here -->
+        
+        <div id="ui-layer">
+            <div id="hud">
+                <div class="stat-box">
+                    <span class="label">SCORE</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">LIVES</span>
+                    <span id="lives" class="value">❤️❤️❤️</span>
+                </div>
+            </div>
+
+            <div id="start-screen" class="overlay active">
+                <div class="card">
+                    <h1>Balloon <br> <span class="highlight">Popper</span></h1>
+                    <p>Pop the balloons before they float away!</p>
+                    <button id="start-btn" class="btn-primary">Play Now</button>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="overlay hidden">
+                <div class="card">
+                    <h2>Game Over!</h2>
+                    <p>Final Score: <span id="final-score">0</span></p>
+                    <button id="restart-btn" class="btn-primary">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <!-- We will use synthetic sound or placeholder for now, but structure is here -->
+    
+    <script src="script.js"></script>
+</body>
+</html>
